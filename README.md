@@ -15,7 +15,8 @@ its Wonder rules from these with its own ids, numbers and Wonder classes.
 - `lib/hasImprovementOrWonder`: `hasImprovementOrWonder(Improvement, WonderType, registries?)`, a `Criterion` on a city
   that has the improvement, or whose player owns the Wonder that acts as it in every city (one test, so a city with
   both counts once), and `cityHasImprovementOrWonder(city, …)`, the same as a plain check; `hasCityImprovement`.
-- `lib/hasDiscovered`: `Criterion`s on whether a player, any player or any other player has discovered an advance.
+- `lib/hasDiscovered`: `Criterion`s on whether a player, any civilization or any other civilization has discovered an
+  advance.
 - `lib/onWonderLandMass`: a `Criterion` on a city on the same land mass as its player's standing, unobsolete Wonder.
 - `lib/wonderHistory`: `everBuilt(WonderType, …)` (standing or lost: never offered again), `wonderStatus` (standing,
   lost or never, where and whose) and `wonderHistory(order, …)`, worked out from what a game already saves.

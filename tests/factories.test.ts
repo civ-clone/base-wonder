@@ -534,6 +534,7 @@ describe('obsoleteRulesFor', (): void => {
     expect(rule.validate(research[3], electricity)).false;
     expect(obsolete()).false;
     expect(undiscovered()).true;
+    expect(announced).to.deep.equal([]);
 
     research[1].addAdvance(Electricity);
 
@@ -779,6 +780,41 @@ describe('greatLibraryRules', (): void => {
     lose(library);
 
     expect(rule.validate(research[1], advance)).false;
+  });
+
+  // A Great Library the Barbarians have captured teaches them nothing where a ruleset leaves them out.
+  it('gives nothing to an owner `counts` leaves out', (): void => {
+    const {
+        playerResearchRegistry,
+        wonderRegistry,
+        requirementRegistry,
+        research,
+        city,
+        players,
+        build,
+      } = setUp(),
+      advance = new BronzeWorking(),
+      rules = (counts?: (playerResearch: PlayerResearch) => boolean) =>
+        greatLibraryRules(
+          { GreatLibrary, holders: 2, counts },
+          playerResearchRegistry,
+          wonderRegistry,
+          requirementRegistry
+        )[0];
+
+    players[0].setCivilization(new Barbarian());
+    build(new GreatLibrary(city(players[0])));
+
+    research[1].addAdvance(BronzeWorking);
+    research[2].addAdvance(BronzeWorking);
+
+    expect(
+      rules((playerResearch) => playerResearch !== research[0]).validate(
+        research[1],
+        advance
+      )
+    ).false;
+    expect(rules().validate(research[1], advance)).true;
   });
 });
 

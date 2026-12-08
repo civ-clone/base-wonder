@@ -9,7 +9,11 @@ export interface GreatLibraryOptions {
   GreatLibrary: typeof Wonder;
   /** How many players must have an advance, the one completing it included, before the owner is given it. */
   holders: number;
-  /** Which players' research counts towards `holders` (default: everyone's). */
+  /**
+   * Which players' research counts towards `holders` (default: everyone's). An owner whose research doesn't count is
+   *  given nothing either: a ruleset that leaves the Barbarians out here doesn't teach them through a Great Library they
+   *  have captured.
+   */
   counts?: (playerResearch: PlayerResearch) => boolean;
 }
 /**

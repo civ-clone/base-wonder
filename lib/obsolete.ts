@@ -22,9 +22,9 @@ import isBarbarian from '@civ-clone/base-civilization-barbarian/isBarbarian';
  *  count: a ruleset that wants another range reads those itself. Worked out from research rather than recorded, so
  *  there's nothing extra to save.
  *
- * "Anyone" is any civilization: what the Barbarians know makes nothing obsolete, as in Civilization (v474.05's
- *  `has_tech(0, …)` is always 0) and Civilization II, which both count civilizations 1 to 7 only
- *  (civ-clone/web-renderer#1626).
+ * "Anyone" is any civilization: what the Barbarians know makes nothing obsolete, as in Civilization, where v474.05's
+ *  `has_tech(0, …)` is always 0 (civ-clone/web-renderer#1626). Civilization II's Barbarians never research, so the same
+ *  holds there.
  *
  * `requirementRegistry` is `defaultGame`'s unless given, which holds a ruleset's entries once it is registered there.
  *  Another game's are only read if passed.
