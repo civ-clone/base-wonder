@@ -63,6 +63,7 @@ import { buildCost } from '@civ-clone/core-city-build/Rules/BuildCost';
 import { greatLibraryRules } from '../lib/greatLibraryRules';
 import { onWonderLandMass } from '../lib/onWonderLandMass';
 import Barbarian from '@civ-clone/base-civilization-barbarian/Barbarian';
+import isBarbarian from '@civ-clone/base-civilization-barbarian/isBarbarian';
 import { isObsolete } from '../lib/obsolete';
 import { readFileSync } from 'fs';
 import { join } from 'path';
@@ -809,7 +810,7 @@ describe('greatLibraryRules', (): void => {
     research[2].addAdvance(BronzeWorking);
 
     expect(
-      rules((playerResearch) => playerResearch !== research[0]).validate(
+      rules((playerResearch) => !isBarbarian(playerResearch.player())).validate(
         research[1],
         advance
       )
