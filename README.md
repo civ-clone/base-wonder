@@ -7,6 +7,8 @@ its Wonder rules from these with its own ids, numbers and Wonder classes.
   even should it still be in the `WonderRegistry`.
 - `lib/obsolete`: `isObsolete(WonderType, playerResearchRegistry?, requirementRegistry?)`, whether anyone has met one
   of the Wonder's `obsoletedBy` requirements of the `world` range. The ruleset declares those entries; this reads them.
+  "Anyone" is any civilization: what the Barbarians know makes nothing obsolete, here or in `lib/hasDiscovered`'s
+  any-player criteria.
 - `lib/hasWonder`: `cityHasWonder(WonderType, …)` and `playerHasWonder(WonderType, …)`, `Criterion`s for a city's (or a
   unit's player's) standing, unobsolete Wonder, and `playerOwnsWonder(player, WonderType, …)`, the same as a plain
   check. The registries default to `defaultGame`'s.

@@ -62,6 +62,8 @@ import HelpBuildWonder from '@civ-clone/base-unit-action-help-build-wonder/HelpB
 import { buildCost } from '@civ-clone/core-city-build/Rules/BuildCost';
 import { greatLibraryRules } from '../lib/greatLibraryRules';
 import { onWonderLandMass } from '../lib/onWonderLandMass';
+import Barbarian from '@civ-clone/base-civilization-barbarian/Barbarian';
+import { isObsolete } from '../lib/obsolete';
 import { readFileSync } from 'fs';
 import { join } from 'path';
 
@@ -470,6 +472,74 @@ describe('obsoleteRulesFor', (): void => {
 
     expect(rule.validate(research[1], bronze)).false;
     expect(rule.validate(research[1], electricity)).true;
+
+    rule.process(research[1], electricity);
+
+    expect(announced).to.deep.equal([colossus]);
+
+    research[2].addAdvance(Electricity);
+
+    expect(rule.validate(research[2], electricity)).false;
+  });
+
+  // civ-clone/web-renderer#1626: only civilizations count, so what the Barbarians know changes nothing.
+  it('leaves the first discovery to a civilization when the Barbarians knew it already', (): void => {
+    const {
+        ruleRegistry,
+        playerResearchRegistry,
+        requirementRegistry,
+        wonderRegistry,
+        research,
+        city,
+        players,
+        build,
+      } = setUp(),
+      [entry] = table(
+        'test:obsolete',
+        'obsoletedBy',
+        [[Colossus, Electricity]],
+        {
+          range: 'world',
+        }
+      ),
+      [rule] = obsoleteRulesFor(
+        entry,
+        playerResearchRegistry,
+        ruleRegistry,
+        wonderRegistry
+      ),
+      announced: Wonder[] = [],
+      electricity = new Electricity(),
+      colossus = build(new Colossus(city(players[0]))),
+      obsolete = (): boolean =>
+        isObsolete(Colossus, playerResearchRegistry, requirementRegistry),
+      undiscovered = (): boolean =>
+        notDiscoveredByAnyPlayer(
+          Electricity,
+          playerResearchRegistry
+        ).validate();
+
+    requirementRegistry.register(entry);
+    ruleRegistry.register(
+      new Obsolete(
+        new Effect((wonder: Wonder): void => {
+          announced.push(wonder);
+        })
+      )
+    );
+
+    players[3].setCivilization(new Barbarian());
+    research[3].addAdvance(Electricity);
+
+    expect(rule.validate(research[3], electricity)).false;
+    expect(obsolete()).false;
+    expect(undiscovered()).true;
+
+    research[1].addAdvance(Electricity);
+
+    expect(rule.validate(research[1], electricity)).true;
+    expect(obsolete()).true;
+    expect(undiscovered()).false;
 
     rule.process(research[1], electricity);
 

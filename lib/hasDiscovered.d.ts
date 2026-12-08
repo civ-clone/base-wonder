@@ -14,7 +14,10 @@ export declare const notDiscoveredByPlayer: (
   AdvanceType: typeof Advance | null,
   playerResearchRegistry?: PlayerResearchRegistry
 ) => Criterion<[item: City | Unit]>;
-/** A `Criterion`: no player has discovered `AdvanceType` (always met for `null`). */
+/**
+ * A `Criterion`: no civilization has discovered `AdvanceType` (always met for `null`). What the Barbarians know doesn't
+ *  count, as it doesn't in `isObsolete` (civ-clone/web-renderer#1626).
+ */
 export declare const notDiscoveredByAnyPlayer: (
   AdvanceType: typeof Advance | null,
   playerResearchRegistry?: PlayerResearchRegistry
@@ -22,7 +25,8 @@ export declare const notDiscoveredByAnyPlayer: (
 /**
  * For a `Complete` rule: true only for the first player to discover `AdvanceType`, because by the time `Complete` is
  *  processed the discovering player's research already includes it. This is the moment `notDiscoveredByAnyPlayer`
- *  stops holding.
+ *  stops holding, so it is never the Barbarians' to discover first, and the first civilization to is still the first
+ *  if they knew it already.
  */
 export declare const notDiscoveredByAnyOtherPlayer: (
   AdvanceType: typeof Advance,

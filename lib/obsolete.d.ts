@@ -7,6 +7,10 @@ import Wonder from '@civ-clone/core-wonder/Wonder';
  *  count: a ruleset that wants another range reads those itself. Worked out from research rather than recorded, so
  *  there's nothing extra to save.
  *
+ * "Anyone" is any civilization: what the Barbarians know makes nothing obsolete, as in Civilization (v474.05's
+ *  `has_tech(0, …)` is always 0) and Civilization II, which both count civilizations 1 to 7 only
+ *  (civ-clone/web-renderer#1626).
+ *
  * `requirementRegistry` is `defaultGame`'s unless given, which holds a ruleset's entries once it is registered there.
  *  Another game's are only read if passed.
  */
