@@ -28,7 +28,8 @@ export interface GreatLibraryOptions {
   /**
    * Which players' research counts towards `holders` (default: everyone's). An owner whose research doesn't count is
    *  given nothing either: a ruleset that leaves the Barbarians out here doesn't teach them through a Great Library they
-   *  have captured.
+   *  have captured. So it says who takes part, not "everyone but the owner": `holders` already includes whoever
+   *  completes the advance.
    */
   counts?: (playerResearch: PlayerResearch) => boolean;
 }

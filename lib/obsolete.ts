@@ -24,7 +24,7 @@ import isBarbarian from '@civ-clone/base-civilization-barbarian/isBarbarian';
  *
  * "Anyone" is any civilization: what the Barbarians know makes nothing obsolete, as in Civilization, where v474.05's
  *  `has_tech(0, …)` is always 0 (civ-clone/web-renderer#1626). Civilization II's Barbarians never research, so the same
- *  holds there.
+ *  holds there, whatever an older save's Barbarians were taught by a Great Library they captured.
  *
  * `requirementRegistry` is `defaultGame`'s unless given, which holds a ruleset's entries once it is registered there.
  *  Another game's are only read if passed.
