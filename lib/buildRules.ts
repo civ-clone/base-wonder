@@ -25,6 +25,7 @@ import { IConstructor } from '@civ-clone/core-registry/Registry';
 import PlayerResearch from '@civ-clone/core-science/PlayerResearch';
 import Wonder from '@civ-clone/core-wonder/Wonder';
 import { everBuilt } from './wonderHistory';
+import isBarbarian from '@civ-clone/base-civilization-barbarian/isBarbarian';
 import { isStanding } from './isStanding';
 
 /**
@@ -58,7 +59,8 @@ export const builtOnceRule = (
 
 /**
  * The rule a `requires` entry is played by: a city may build its subject only once each advance and Wonder it requires
- *  is held, by the city's player or, for a `world` entry, by anyone. A Wonder in a `world` entry counts once it has
+ *  is held, by the city's player or, for a `world` entry, by anyone: any civilization, for an advance, as what the
+ *  Barbarians know doesn't count. A Wonder in a `world` entry counts once it has
  *  ever been built, even if it has been lost with its city since (`everBuilt`: Nuclear units and the Manhattan
  *  Project, in both games; OpenCiv2's `civ_can_build_unit` reads `wonder_city[WONDER_MANHATTAN] != -1`). In a `city` or `player` entry it counts only while it stands in that city or the player's
  *  (`isStanding`). Any other relation makes no rule.
@@ -90,8 +92,11 @@ export const buildRulesFor = (
     }
 
     return entry.range === 'world'
-      ? playerResearchRegistry.some((playerResearch: PlayerResearch): boolean =>
-          playerResearch.completed(target as typeof Advance)
+      ? playerResearchRegistry.some(
+          (playerResearch: PlayerResearch): boolean =>
+            playerResearch.completed(target as typeof Advance) &&
+            // Only civilizations count, as for `isObsolete` (civ-clone/web-renderer#1626, #1776).
+            !isBarbarian(playerResearch.player())
         )
       : playerResearchRegistry
           .getByPlayer(city.player())

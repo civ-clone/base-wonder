@@ -16,7 +16,8 @@ export declare const builtOnceRule: (
 ) => Build;
 /**
  * The rule a `requires` entry is played by: a city may build its subject only once each advance and Wonder it requires
- *  is held, by the city's player or, for a `world` entry, by anyone. A Wonder in a `world` entry counts once it has
+ *  is held, by the city's player or, for a `world` entry, by anyone: any civilization, for an advance, as what the
+ *  Barbarians know doesn't count. A Wonder in a `world` entry counts once it has
  *  ever been built, even if it has been lost with its city since (`everBuilt`: Nuclear units and the Manhattan
  *  Project, in both games; OpenCiv2's `civ_can_build_unit` reads `wonder_city[WONDER_MANHATTAN] != -1`). In a `city` or `player` entry it counts only while it stands in that city or the player's
  *  (`isStanding`). Any other relation makes no rule.
