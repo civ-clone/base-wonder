@@ -371,6 +371,37 @@ describe('buildRulesFor', (): void => {
     expect(allowed()).true;
   });
 
+  // civ-clone/web-renderer#1776: only civilizations count, as for a Wonder's obsolescence.
+  it("needs a `world` advance known by any civilization, not the Barbarians'", (): void => {
+    const {
+        playerResearchRegistry,
+        wonderRegistry,
+        cityImprovementRegistry,
+        research,
+        city,
+        players,
+      } = setUp(),
+      [rule] = buildRulesFor(
+        table('test:requires', 'requires', [[Colossus, BronzeWorking]], {
+          range: 'world',
+        })[0],
+        playerResearchRegistry,
+        wonderRegistry,
+        cityImprovementRegistry
+      ),
+      here = city(players[0]),
+      allowed = (): boolean => (rule.process(here, Colossus) as any).validate();
+
+    players[2].setCivilization(new Barbarian());
+    research[2].addAdvance(BronzeWorking);
+
+    expect(allowed()).false;
+
+    research[1].addAdvance(BronzeWorking);
+
+    expect(allowed()).true;
+  });
+
   it('needs a `player` Wonder standing in one of the player’s cities', (): void => {
     const {
         playerResearchRegistry,
