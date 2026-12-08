@@ -7,13 +7,16 @@ its Wonder rules from these with its own ids, numbers and Wonder classes.
   even should it still be in the `WonderRegistry`.
 - `lib/obsolete`: `isObsolete(WonderType, playerResearchRegistry?, requirementRegistry?)`, whether anyone has met one
   of the Wonder's `obsoletedBy` requirements of the `world` range. The ruleset declares those entries; this reads them.
+  "Anyone" is any civilization: what the Barbarians know makes nothing obsolete, here or in `lib/hasDiscovered`'s
+  any-player criteria.
 - `lib/hasWonder`: `cityHasWonder(WonderType, …)` and `playerHasWonder(WonderType, …)`, `Criterion`s for a city's (or a
   unit's player's) standing, unobsolete Wonder, and `playerOwnsWonder(player, WonderType, …)`, the same as a plain
   check. The registries default to `defaultGame`'s.
 - `lib/hasImprovementOrWonder`: `hasImprovementOrWonder(Improvement, WonderType, registries?)`, a `Criterion` on a city
   that has the improvement, or whose player owns the Wonder that acts as it in every city (one test, so a city with
   both counts once), and `cityHasImprovementOrWonder(city, …)`, the same as a plain check; `hasCityImprovement`.
-- `lib/hasDiscovered`: `Criterion`s on whether a player, any player or any other player has discovered an advance.
+- `lib/hasDiscovered`: `Criterion`s on whether a player, any civilization or any other civilization has discovered an
+  advance.
 - `lib/onWonderLandMass`: a `Criterion` on a city on the same land mass as its player's standing, unobsolete Wonder.
 - `lib/wonderHistory`: `everBuilt(WonderType, …)` (standing or lost: never offered again), `wonderStatus` (standing,
   lost or never, where and whose) and `wonderHistory(order, …)`, worked out from what a game already saves.
