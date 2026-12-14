@@ -1207,3 +1207,18 @@ describe('wonderPriorityRules', (): void => {
     expect(wants(Colossus)).false;
   });
 });
+
+describe('greatLibraryRules', (): void => {
+  it('has no id unless given one, and the one it is given', (): void => {
+    expect(
+      greatLibraryRules({ GreatLibrary, holders: 3 }).map((rule) => rule.id())
+    ).to.deep.equal([null]);
+    expect(
+      greatLibraryRules({
+        GreatLibrary,
+        holders: 3,
+        id: 'civ1-wonder:player/research-complete/great-library',
+      }).map((rule) => rule.id())
+    ).to.deep.equal(['civ1-wonder:player/research-complete/great-library']);
+  });
+});
