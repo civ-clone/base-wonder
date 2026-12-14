@@ -32,15 +32,26 @@ export interface GreatLibraryOptions {
    *  completes the advance.
    */
   counts?: (playerResearch: PlayerResearch) => boolean;
+  /**
+   * The rule's id, so a rule set or plugin can place its own against it (core-rule's `Before`, `After`) or replace it.
+   *  Without one it has none, as before.
+   */
+  id?: string;
 }
 
 /**
- * The Great Library's `Complete` rule (no id): as anyone completes an advance, the owner of a standing, unobsolete
- *  `GreatLibrary` who doesn't have it yet is given it once `holders` players have it. Civilization's needs 3, Civilization
- *  II's 2 other than the owner (OpenCiv2 `civ_give_advance`, richardpenman/civ2@49f26ec, counts civilizations 1 to 7).
+ * The Great Library's `Complete` rule, under `id` if given: as anyone completes an advance, the owner of a standing,
+ *  unobsolete `GreatLibrary` who doesn't have it yet is given it once `holders` players have it. Civilization's needs
+ *  3, Civilization II's 2 other than the owner (OpenCiv2 `civ_give_advance`, richardpenman/civ2@49f26ec, counts
+ *  civilizations 1 to 7).
  */
 export const greatLibraryRules = (
-  { GreatLibrary, holders, counts = (): boolean => true }: GreatLibraryOptions,
+  {
+    GreatLibrary,
+    holders,
+    counts = (): boolean => true,
+    id,
+  }: GreatLibraryOptions,
   playerResearchRegistry: PlayerResearchRegistry = playerResearchRegistryInstance,
   wonderRegistry: WonderRegistry = wonderRegistryInstance,
   requirementRegistry: RequirementRegistry = requirementRegistryInstance
@@ -55,6 +66,7 @@ export const greatLibraryRules = (
 
   return [
     new Complete(
+      ...(id === undefined ? [] : [id]),
       new Criterion(
         (): boolean =>
           wonderRegistry.some(standingOfType(GreatLibrary)) &&
