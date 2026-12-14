@@ -40,9 +40,10 @@ export interface GreatLibraryOptions {
 }
 
 /**
- * The Great Library's `Complete` rule, under `id` if given: as anyone completes an advance, the owner of a standing, unobsolete
- *  `GreatLibrary` who doesn't have it yet is given it once `holders` players have it. Civilization's needs 3, Civilization
- *  II's 2 other than the owner (OpenCiv2 `civ_give_advance`, richardpenman/civ2@49f26ec, counts civilizations 1 to 7).
+ * The Great Library's `Complete` rule, under `id` if given: as anyone completes an advance, the owner of a standing,
+ *  unobsolete `GreatLibrary` who doesn't have it yet is given it once `holders` players have it. Civilization's needs
+ *  3, Civilization II's 2 other than the owner (OpenCiv2 `civ_give_advance`, richardpenman/civ2@49f26ec, counts
+ *  civilizations 1 to 7).
  */
 export const greatLibraryRules = (
   {
