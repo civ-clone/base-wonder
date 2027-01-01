@@ -22,6 +22,8 @@ its Wonder rules from these with its own ids, numbers and Wonder classes.
   lost or never, where and whose) and `wonderHistory(order, …)`, worked out from what a game already saves.
 - `lib/buildRules`: `builtOnceRule(prefix, …)` (`<prefix>:city/build/once`), and `buildRulesFor(entry, …)` /
   `deriveBuildRules(…)`, the `Build` rule a `requires` entry is played by (a `world` Wonder counts once ever built).
+- `lib/oneEach`: `oneEachRules(prefix, Kind, Production, game)`, for a kind of building each player may have one of each of
+  (Civilization III's small Wonders, Civilization IV's national wonders), and `hasOne(player, Type, game)`.
 - `lib/obsoleteRules`: `obsoleteRulesFor(entry, …)` / `deriveObsoleteRules(…)`, the `Complete` rule announcing a
   Wonder `Obsolete` on the first discovery of its `obsoletedBy` advance.
 - `lib/lifecycleRules`: `wonderBuiltRules` (register the Wonder, drop rivals' builds, emit `wonder:built`),
