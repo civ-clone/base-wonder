@@ -103,6 +103,17 @@ describe('oneEachRules', (): void => {
       Object.create(Library.prototype)
     );
     expect(checked).to.eql(['second']);
+
+    // Nor of a building everybody may have any number of.
+    const library = found('fourth', us, Library);
+
+    found('fifth', us, Library);
+    rules.process(
+      BuildingComplete as any,
+      library.build,
+      Object.create(Library.prototype)
+    );
+    expect(checked).to.eql(['second']);
   });
 
   it('should stop a city that comes with one under way, as its production goes in', (): void => {
@@ -116,9 +127,30 @@ describe('oneEachRules', (): void => {
     standing.push({ Type: Epic, city });
     rules.process(ProcessYield as any, new Food(3), second, []);
     rules.process(ProcessYield as any, new Production(3), idle, []);
+    standing.push({ Type: Library, city });
+    rules.process(
+      ProcessYield as any,
+      new Production(3),
+      found('third', us, Library).city,
+      []
+    );
     expect(checked).to.eql([]);
     rules.process(ProcessYield as any, new Production(3), second, []);
     expect(checked).to.eql(['second']);
+  });
+
+  it('should be known by the ids a city’s refusal is told with', (): void => {
+    const { rules } = setUp();
+
+    expect(
+      [Build, BuildingComplete, ProcessYield].map((Type) =>
+        (rules.get(Type as any) as any[]).map((rule) => rule.id())
+      )
+    ).to.eql([
+      ['test:city/build/one-each'],
+      ['test:city/building-complete/one-each'],
+      ['test:city/process-yield/one-each'],
+    ]);
   });
 
   it('should go before the production is spent, and after the wonder stands', (): void => {
